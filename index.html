@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kali Linux | Khusniddin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="kali-os">
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="login-overlay">
+        <div class="login-card">
+            <div class="avatar-container">
+                <div class="kali-logo-circle">
+                    <img src="https://www.kali.org/images/kali-logo.svg" alt="Kali Logo">
+                </div>
+            </div>
+            <div class="user-name">kali</div>
+            <div class="login-form">
+                <input type="password" id="login-pass" placeholder="Password" autofocus>
+                <p style="font-size: 10px; color: #888; margin-top: -15px; margin-bottom: 15px;">Hint: password is 'kali'</p>
+                <div class="login-footer">
+                    <button class="login-btn secondary" onclick="document.getElementById('standard-view').classList.remove('hidden'); document.getElementById('login-screen').classList.add('hidden');">Standard View</button>
+                    <button class="login-btn primary" onclick="unlockDesktop()">Unlock</button>
+                </div>
+            </div>
+        </div>
+        <div class="login-bottom-bar">
+            <div class="clock" id="login-clock">20:21</div>
+        </div>
+    </div>
+
+    <!-- MAIN DESKTOP -->
+    <div id="desktop" class="kali-desktop hidden">
+        <nav class="top-bar">
+            <div class="left">
+                <div class="kali-menu-btn" onclick="toggleMenu()">
+                    <img src="kali-logo.svg" width="18" alt="Kali Menu">
+                </div>
+                <div class="panel-divider"></div>
+                <div class="app-launchers">
+                    <div class="panel-icon" onclick="openTerminal()"><i data-lucide="terminal"></i></div>
+                    <div class="panel-icon" onclick="openWindow('files', 'readme')"><i data-lucide="folder"></i></div>
+                    <div class="panel-icon" onclick="openFirefox()"><i data-lucide="globe"></i></div>
+                </div>
+                <div class="panel-divider"></div>
+                <div class="workspaces">
+                    <div class="ws active">1</div>
+                    <div class="ws">2</div>
+                    <div class="ws">3</div>
+                    <div class="ws">4</div>
+                </div>
+                <div class="panel-divider"></div>
+            </div>
+            <div class="center">
+                <div class="clock" id="top-clock">Wednesday, March 11 20:21</div>
+            </div>
+            <div class="right">
+                <div class="lang-switcher">
+                    <span onclick="setLang('en')">EN</span> | 
+                    <span onclick="setLang('uz')">UZ</span> | 
+                    <span onclick="setLang('ru')">RU</span>
+                </div>
+                <div class="panel-divider"></div>
+                <i data-lucide="wifi"></i>
+                <i data-lucide="battery"></i>
+                <i data-lucide="volume-2"></i>
+                <i data-lucide="power" onclick="lockDesktop()"></i>
+            </div>
+        </nav>
+
+        <!-- KALI APPLICATIONS MENU (XFCE Style) -->
+        <div id="start-menu" class="kali-menu hidden">
+            <div class="menu-search">
+                <input type="text" placeholder="Search applications...">
+            </div>
+            <div class="menu-columns">
+                <div class="menu-categories">
+                    <div class="cat-item active"><i data-lucide="star"></i> Favorites</div>
+                    <div class="cat-item"><i data-lucide="clock"></i> Recently Used</div>
+                    <div class="cat-item"><i data-lucide="layout-grid"></i> All Applications</div>
+                    <hr>
+                    <div class="cat-item">01 - Information Gathering</div>
+                    <div class="cat-item">02 - Vulnerability Analysis</div>
+                    <div class="cat-item">03 - Web Application Analysis</div>
+                </div>
+                <div class="menu-apps">
+                    <div class="app-item" onclick="openTerminal()"><i data-lucide="terminal"></i> Terminal Emulator</div>
+                    <div class="app-item" onclick="openFirefox()"><i data-lucide="globe"></i> Firefox Web Browser</div>
+                    <div class="app-item" onclick="openFirefox('https://cyber-avia.onrender.com/')"><i data-lucide="plane"></i> Cyber-AVIA Feed</div>
+                    <div class="app-item" onclick="openFirefox('https://cyber-brother.onrender.com')"><i data-lucide="shield-check"></i> Cyber Brother</div>
+                    <div class="app-item" onclick="openWindow('files', 'readme')"><i data-lucide="folder"></i> File Manager</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="desktop-area">
+            <div class="icon-grid">
+                <div class="desktop-icon" ondblclick="openWindow('avia-info', 'info-avia')">
+                    <i data-lucide="plane" class="icon-blue"></i>
+                    <span>Cyber_AVIA</span>
+                </div>
+                <div class="desktop-icon" ondblclick="openWindow('brother-info', 'info-brother')">
+                    <i data-lucide="shield-check" class="icon-green"></i>
+                    <span>Cyber_Brother</span>
+                </div>
+                <div class="desktop-icon" ondblclick="openWindow('crypto-info', 'info-crypto')">
+                    <i data-lucide="message-square" class="icon-orange"></i>
+                    <span>Crypto_Bot</span>
+                </div>
+                <div class="desktop-icon" ondblclick="openWindow('archive', 'archive')">
+                    <i data-lucide="folder" class="icon-blue"></i>
+                    <span>Projects</span>
+                </div>
+                <div class="desktop-icon" ondblclick="openWindow('files', 'readme')">
+                    <i data-lucide="file-text" class="icon-white"></i>
+                    <span>README.txt</span>
+                </div>
+                <!-- New contact and github icons -->
+                <div class="desktop-icon" ondblclick="openWindow('contact', 'contact')">
+                    <i data-lucide="user" class="icon-blue"></i>
+                    <span>contact.txt</span>
+                </div>
+                <div class="desktop-icon" ondblclick="openBlank('https://github.com/khusniddinworks')">
+                    <i data-lucide="github" class="icon-white"></i>
+                    <span>github.sh</span>
+                </div>
+            </div>
+
+            <!-- WINDOW CONTAINER -->
+            <div id="window-container"></div>
+        </div>
+    </div>
+
+    <!-- STANDARD MOBILE/WEB VIEW -->
+    <div id="standard-view" class="standard-view hidden">
+        <div class="sv-header">
+            <h1>KHUSNIDDIN</h1>
+            <p>Junior Cybersecurity Specialist</p>
+            <div class="sv-links">
+                <a href="https://github.com/khusniddinworks" target="_blank"><i data-lucide="github"></i> GitHub</a>
+                <a href="https://t.me/khusniddinkhamidov" target="_blank"><i data-lucide="send"></i> Telegram</a>
+                <a href="https://t.me/cyberbrotheruz" target="_blank"><i data-lucide="message-circle"></i> Channel</a>
+                <a href="mailto:husniddinhamidov@hotmail.com"><i data-lucide="mail"></i> Contact</a>
+                <button class="sv-btn-terminal" onclick="document.getElementById('standard-view').classList.add('hidden'); document.getElementById('login-screen').classList.remove('hidden');">Re-enter Terminal Mode</button>
+            </div>
+        </div>
+
+        <div class="sv-projects">
+            <h2 style="color:var(--kali-blue)">Projects Arsenal</h2>
+            <div class="sv-card">
+                <h3><i data-lucide="plane"></i> Cyber Suspicious Analysis (Cyber-AVIA)</h3>
+                <p>OSINT-driven aerospace anomaly detection using AI to spot Ghost Signals.</p>
+                <div class="sv-tags"><span>Python</span><span>AI</span><span>Leaflet</span></div>
+                <a href="https://cyber-avia.onrender.com/" target="_blank" class="sv-btn">Access Tool</a>
+            </div>
+            
+            <div class="sv-card">
+                <h3><i data-lucide="shield-check"></i> Cyber Brother</h3>
+                <p>Advanced Android endpoint protection and permission monitoring suite.</p>
+                <div class="sv-tags"><span>Android</span><span>Java/Kotlin</span><span>Mobile Sec</span></div>
+                <a href="https://cyber-brother.onrender.com" target="_blank" class="sv-btn">View Details</a>
+            </div>
+
+            <div class="sv-card">
+                <h3><i data-lucide="message-square"></i> Secure Crypto Bot 2.0</h3>
+                <p>Multi-layer encryption (AES, RSA, ECC) via Telegram automated bot.</p>
+                <div class="sv-tags"><span>Cryptography</span><span>Python</span><span>Telegram</span></div>
+                <a href="https://t.me/encryptionbrobot" target="_blank" class="sv-btn">Start Bot</a>
+            </div>
+
+            <h2 style="color:#888; border-top:1px solid #333; margin-top:50px; padding-top:20px; font-size:1.2rem;">Legacy & Other Projects</h2>
+            <div class="sv-card" style="opacity:0.8;">
+                <h3><i data-lucide="bot"></i> Bozorchi AI - Marketing Assistant</h3>
+                <p>AI-powered marketing bot. Analyzes product images via Google Gemini and generates professional ad copy using Cerebras (Llama 3.3).</p>
+                <div class="sv-tags"><span>AI/ML</span><span>Gemini</span><span>Cerebras</span></div>
+            </div>
+
+            <div class="sv-card" style="opacity:0.8; margin-top:20px;">
+                <h3><i data-lucide="users"></i> Operator AI - Queue Management</h3>
+                <p>Modern queue management system for banks and clinics. Real-time updates, AI chatbot, and QR ticket integration.</p>
+                <div class="sv-tags"><span>Vanilla JS</span><span>BroadcastChannel</span><span>CSS Grid</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
